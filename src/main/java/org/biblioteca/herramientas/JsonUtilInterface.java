@@ -7,7 +7,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
 public interface JsonUtilInterface {
-    static Gson obtenerInstancia() {
+    public static Gson obtenerInstancia() {
         if (JsonUtil.instancia == null) {
             JsonUtil.instancia = crearGson();
         }

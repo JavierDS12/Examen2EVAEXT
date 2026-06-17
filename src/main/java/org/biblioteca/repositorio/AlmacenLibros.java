@@ -22,6 +22,24 @@ public class AlmacenLibros implements AlmacenLibrosInterface {
         leerDesdeArchivo();
     }
 
+    private void leerDesdeArchivo() {
+        try {
+            if (Files.notExists(rutaArchivo.getParent())) {
+                Files.createDirectories(rutaArchivo.getParent());
+            }
+            if (Files.notExists(rutaArchivo)) {
+                Files.writeString(rutaArchivo, "[]");
+            }
+            String contenido = Files.readString(rutaArchivo);
+            List<Libro> temporal = JsonUtil.obtenerInstancia().fromJson(contenido, tipoListaLibros);
+            if (temporal != null) {
+                listaLibros = temporal;
+            }
+        } catch (IOException excepcion) {
+            System.err.println("Error al leer libros: " + excepcion.getMessage());
+        }
+    }
+
     @Override
     public List<Libro> consultarTodos() {
         leerDesdeArchivo();

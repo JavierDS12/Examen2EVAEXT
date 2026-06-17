@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Optional;
 
 public interface AlmacenLibrosInterface {
-    default void leerDesdeArchivo() {
+    private void leerDesdeArchivo() {
     }
 
     default void escribirEnArchivo() {
