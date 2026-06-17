@@ -3,7 +3,7 @@ package org.biblioteca.entidades;
 import java.time.LocalDate;
 import java.util.Objects;
 
-public class Prestamo {
+public class Prestamo implements PrestamoInterface {
     private String identificador;
     private String isbnLibro;
     private String numeroSocio;
@@ -25,62 +25,77 @@ public class Prestamo {
         this.activo = true;
     }
 
+    @Override
     public String getIdentificador() {
         return identificador;
     }
 
+    @Override
     public void setIdentificador(String identificador) {
         this.identificador = identificador;
     }
 
+    @Override
     public String getIsbnLibro() {
         return isbnLibro;
     }
 
+    @Override
     public void setIsbnLibro(String isbnLibro) {
         this.isbnLibro = isbnLibro;
     }
 
+    @Override
     public String getNumeroSocio() {
         return numeroSocio;
     }
 
+    @Override
     public void setNumeroSocio(String numeroSocio) {
         this.numeroSocio = numeroSocio;
     }
 
+    @Override
     public LocalDate getFechaPrestamo() {
         return fechaPrestamo;
     }
 
+    @Override
     public void setFechaPrestamo(LocalDate fechaPrestamo) {
         this.fechaPrestamo = fechaPrestamo;
     }
 
+    @Override
     public LocalDate getFechaDevolucionPrevista() {
         return fechaDevolucionPrevista;
     }
 
+    @Override
     public void setFechaDevolucionPrevista(LocalDate fechaDevolucionPrevista) {
         this.fechaDevolucionPrevista = fechaDevolucionPrevista;
     }
 
+    @Override
     public LocalDate getFechaDevolucionReal() {
         return fechaDevolucionReal;
     }
 
+    @Override
     public void setFechaDevolucionReal(LocalDate fechaDevolucionReal) {
         this.fechaDevolucionReal = fechaDevolucionReal;
     }
 
+    @Override
     public boolean isActivo() {
         return activo;
     }
 
+    @Override
     public void setActivo(boolean activo) {
         this.activo = activo;
     }
 
+    @Override
     public boolean estaRetrasado() {
         if (!activo) return false;
         return LocalDate.now().isAfter(fechaDevolucionPrevista);

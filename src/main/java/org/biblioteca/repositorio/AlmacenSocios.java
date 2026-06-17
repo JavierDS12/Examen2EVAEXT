@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public class AlmacenSocios {
+public class AlmacenSocios implements AlmacenSociosInterface {
     private final Path rutaArchivo;
     private final Type tipoListaSocios = new TypeToken<List<Socio>>(){}.getType();
     private List<Socio> listaSocios = new ArrayList<>();
@@ -22,33 +22,7 @@ public class AlmacenSocios {
         leerDesdeArchivo();
     }
 
-    private void leerDesdeArchivo() {
-        try {
-            if (Files.notExists(rutaArchivo.getParent())) {
-                Files.createDirectories(rutaArchivo.getParent());
-            }
-            if (Files.notExists(rutaArchivo)) {
-                Files.writeString(rutaArchivo, "[]");
-            }
-            String contenido = Files.readString(rutaArchivo);
-            List<Socio> temporal = JsonUtil.obtenerInstancia().fromJson(contenido, tipoListaSocios);
-            if (temporal != null) {
-                listaSocios = temporal;
-            }
-        } catch (IOException excepcion) {
-            System.err.println("Error al leer socios: " + excepcion.getMessage());
-        }
-    }
-
-    private void escribirEnArchivo() {
-        try {
-            String json = JsonUtil.obtenerInstancia().toJson(listaSocios, tipoListaSocios);
-            Files.writeString(rutaArchivo, json);
-        } catch (IOException excepcion) {
-            System.err.println("Error al escribir socios: " + excepcion.getMessage());
-        }
-    }
-
+    @Override
     public List<Socio> consultarTodos() {
         leerDesdeArchivo();
         List<Socio> copia = new ArrayList<>();
@@ -58,6 +32,7 @@ public class AlmacenSocios {
         return copia;
     }
 
+    @Override
     public Optional<Socio> consultarPorNumero(String numeroSocio) {
         leerDesdeArchivo();
         for (Socio s : listaSocios) {
@@ -68,6 +43,7 @@ public class AlmacenSocios {
         return Optional.empty();
     }
 
+    @Override
     public boolean guardar(Socio socio) {
         leerDesdeArchivo();
         Optional<Socio> existente = consultarPorNumero(socio.getNumeroSocio());
@@ -79,6 +55,7 @@ public class AlmacenSocios {
         return true;
     }
 
+    @Override
     public boolean borrar(String numeroSocio) {
         leerDesdeArchivo();
         boolean eliminado = false;

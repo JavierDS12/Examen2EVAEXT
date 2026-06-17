@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public class AlmacenLibros {
+public class AlmacenLibros implements AlmacenLibrosInterface {
     private final Path rutaArchivo;
     private final Type tipoListaLibros = new TypeToken<List<Libro>>(){}.getType();
     private List<Libro> listaLibros = new ArrayList<>();
@@ -22,33 +22,7 @@ public class AlmacenLibros {
         leerDesdeArchivo();
     }
 
-    private void leerDesdeArchivo() {
-        try {
-            if (Files.notExists(rutaArchivo.getParent())) {
-                Files.createDirectories(rutaArchivo.getParent());
-            }
-            if (Files.notExists(rutaArchivo)) {
-                Files.writeString(rutaArchivo, "[]");
-            }
-            String contenido = Files.readString(rutaArchivo);
-            List<Libro> temporal = JsonUtil.obtenerInstancia().fromJson(contenido, tipoListaLibros);
-            if (temporal != null) {
-                listaLibros = temporal;
-            }
-        } catch (IOException excepcion) {
-            System.err.println("Error al leer libros: " + excepcion.getMessage());
-        }
-    }
-
-    private void escribirEnArchivo() {
-        try {
-            String json = JsonUtil.obtenerInstancia().toJson(listaLibros, tipoListaLibros);
-            Files.writeString(rutaArchivo, json);
-        } catch (IOException excepcion) {
-            System.err.println("Error al escribir libros: " + excepcion.getMessage());
-        }
-    }
-
+    @Override
     public List<Libro> consultarTodos() {
         leerDesdeArchivo();
         List<Libro> copia = new ArrayList<>();
@@ -58,6 +32,7 @@ public class AlmacenLibros {
         return copia;
     }
 
+    @Override
     public Optional<Libro> consultarPorIsbn(String isbn) {
         leerDesdeArchivo();
         for (Libro l : listaLibros) {
@@ -68,6 +43,7 @@ public class AlmacenLibros {
         return Optional.empty();
     }
 
+    @Override
     public boolean guardar(Libro libro) {
         leerDesdeArchivo();
         Optional<Libro> existente = consultarPorIsbn(libro.getIsbn());
@@ -79,6 +55,7 @@ public class AlmacenLibros {
         return true;
     }
 
+    @Override
     public boolean borrar(String isbn) {
         leerDesdeArchivo();
         boolean eliminado = false;
@@ -95,6 +72,7 @@ public class AlmacenLibros {
         return eliminado;
     }
 
+    @Override
     public void actualizar(Libro libro) {
         leerDesdeArchivo();
         for (int indice = 0; indice < listaLibros.size(); indice++) {

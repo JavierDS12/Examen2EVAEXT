@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Scanner;
 import java.util.UUID;
 
-public class MenuPrincipal {
+public class MenuPrincipal implements MenuPrincipalInterface {
     private final Scanner lector;
     private final GestionLibros gestionLibros;
     private final GestionSocios gestionSocios;
@@ -25,6 +25,7 @@ public class MenuPrincipal {
         this.gestionPrestamos = new GestionPrestamos();
     }
 
+    @Override
     public void mostrarMenuLibros() {
         System.out.println("\n--- Gestión de Libros ---");
         System.out.println("1) Añadir libro al catálogo");
@@ -43,6 +44,7 @@ public class MenuPrincipal {
         }
     }
 
+    @Override
     public void añadirLibro() {
         System.out.print("ISBN: ");
         String isbn = lector.nextLine().trim();
@@ -68,6 +70,7 @@ public class MenuPrincipal {
         }
     }
 
+    @Override
     public void eliminarLibro() {
         System.out.print("ISBN del libro a eliminar: ");
         String isbn = lector.nextLine().trim();
@@ -78,6 +81,7 @@ public class MenuPrincipal {
         }
     }
 
+    @Override
     public void verCatalogo() {
         List<Libro> catalogo = gestionLibros.listarLibros();
         if (catalogo.isEmpty()) {
@@ -89,6 +93,7 @@ public class MenuPrincipal {
         }
     }
 
+    @Override
     public void mostrarMenuSocios() {
         System.out.println("\n--- Gestión de Socios ---");
         System.out.println("1) Registrar nuevo socio");
@@ -107,6 +112,7 @@ public class MenuPrincipal {
         }
     }
 
+    @Override
     public void registrarSocio() {
         System.out.print("Nombre: ");
         String nombre = lector.nextLine().trim();
@@ -126,6 +132,7 @@ public class MenuPrincipal {
         }
     }
 
+    @Override
     public void darDeBajaSocio() {
         System.out.print("Número de socio a dar de baja: ");
         String numeroSocio = lector.nextLine().trim();
@@ -136,6 +143,7 @@ public class MenuPrincipal {
         }
     }
 
+    @Override
     public void verListaSocios() {
         List<Socio> socios = gestionSocios.listarSocios();
         if (socios.isEmpty()) {
@@ -147,6 +155,7 @@ public class MenuPrincipal {
         }
     }
 
+    @Override
     public void mostrarMenuPrestamos() {
         System.out.println("\n--- Gestión de Préstamos ---");
         System.out.println("1) Realizar préstamo");
@@ -165,6 +174,7 @@ public class MenuPrincipal {
         }
     }
 
+    @Override
     public void realizarPrestamo() {
         System.out.print("ISBN del libro: ");
         String isbn = lector.nextLine().trim();
@@ -192,6 +202,7 @@ public class MenuPrincipal {
         }
     }
 
+    @Override
     public void devolverLibro() {
         System.out.print("ID del préstamo: ");
         String identificador = lector.nextLine().trim();
@@ -202,6 +213,7 @@ public class MenuPrincipal {
         }
     }
 
+    @Override
     public void verPrestamosActivos() {
         List<Prestamo> prestamos = gestionPrestamos.listarPrestamos();
         boolean hayActivos = false;

@@ -2,7 +2,7 @@ package org.biblioteca.entidades;
 
 import java.util.Objects;
 
-public class Socio {
+public class Socio implements SocioInterface {
     private String numeroSocio;
     private String apellidos;
     private String nombre;
@@ -20,46 +20,57 @@ public class Socio {
         this.telefono = telefono;
     }
 
+    @Override
     public String getNumeroSocio() {
         return numeroSocio;
     }
 
+    @Override
     public void setNumeroSocio(String numeroSocio) {
         this.numeroSocio = numeroSocio;
     }
 
+    @Override
     public String getApellidos() {
         return apellidos;
     }
 
+    @Override
     public void setApellidos(String apellidos) {
         this.apellidos = apellidos;
     }
 
+    @Override
     public String getNombre() {
         return nombre;
     }
 
+    @Override
     public void setNombre(String nombre) {
         this.nombre = nombre;
     }
 
+    @Override
     public String getDireccion() {
         return direccion;
     }
 
+    @Override
     public void setDireccion(String direccion) {
         this.direccion = direccion;
     }
 
+    @Override
     public String getTelefono() {
         return telefono;
     }
 
+    @Override
     public void setTelefono(String telefono) {
         this.telefono = telefono;
     }
 
+    @Override
     public String getNombreCompleto() {
         return nombre + " " + apellidos;
     }
