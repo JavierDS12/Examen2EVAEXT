@@ -10,30 +10,11 @@ import java.util.Optional;
 
 public interface AlmacenPrestamosInterface {
     default void leerDesdeArchivo() {
-        try {
-            if (Files.notExists(rutaArchivo.getParent())) {
-                Files.createDirectories(rutaArchivo.getParent());
-            }
-            if (Files.notExists(rutaArchivo)) {
-                Files.writeString(rutaArchivo, "[]");
-            }
-            String contenido = Files.readString(rutaArchivo);
-            List<Prestamo> temporal = JsonUtil.obtenerInstancia().fromJson(contenido, tipoListaPrestamos);
-            if (temporal != null) {
-                listaPrestamos = temporal;
-            }
-        } catch (IOException excepcion) {
-            System.err.println("Error al leer préstamos: " + excepcion.getMessage());
-        }
+
     }
 
     default void escribirEnArchivo() {
-        try {
-            String json = JsonUtil.obtenerInstancia().toJson(listaPrestamos, tipoListaPrestamos);
-            Files.writeString(rutaArchivo, json);
-        } catch (IOException excepcion) {
-            System.err.println("Error al escribir préstamos: " + excepcion.getMessage());
-        }
+
     }
 
     List<Prestamo> consultarTodos();
